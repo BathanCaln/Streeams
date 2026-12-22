@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 5, 5, 7;
+  --background-end-rgb: 5, 5, 7;
+}
+
+body {
+  color: #ffffff;
+  background: #050507;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   1. UZAY VE YILDIZ EFEKTLERİ
+   ========================================= */
+
+/* Sabit Arka Plan */
+.fixed-background {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none;
+}
+
+/* Yıldız Dokusu */
+.bg-starfield {
+  width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0));
+  background-size: 200px 200px;
+  opacity: 0.5;
+  animation: move-stars 100s linear infinite;
+}
+
+/* Kayan Yıldız */
+.shooting-star {
+  position: absolute; width: 4px; height: 4px;
+  background: #fff; border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 1);
+  animation: shoot 3s linear infinite; opacity: 0;
+}
+
+.shooting-star::before {
+  content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+  width: 300px; height: 1px;
+  background: linear-gradient(90deg, #fff, transparent);
+}
+
+/* Nebula */
+.nebula {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.4; z-index: 0;
+  animation: pulse-glow 10s ease-in-out infinite;
+}
+
+/* Gezegen Temel (Sadece yuvarlaklık için) */
+.planet-base {
+  border-radius: 50%;
+  position: absolute;
+  overflow: hidden;
+  /* Z-index burada 1 kalsın, garanti olsun */
+  z-index: 1; 
+}
+
+/* =========================================
+   2. ANİMASYONLAR (BU KISIM ÇOK ÖNEMLİ)
+   ========================================= */
+
+@keyframes move-stars { from { transform: translateY(0); } to { transform: translateY(-1000px); } }
+
+@keyframes shoot {
+  0% { transform: rotate(315deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(315deg) translateX(-1000px); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+/* Dönüş Efektleri */
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+@keyframes spin3d { from { transform: rotateY(0deg) rotateX(15deg); } to { transform: rotateY(360deg) rotateX(15deg); } }
+
+/* =========================================
+   3. YARDIMCI SINIFLAR
+   ========================================= */
+
+.perspective-1000 { perspective: 1000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+
+.animate-spin-slow { animation: spin 15s linear infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-spin-slow-3d { animation: spin3d 20s linear infinite; }
+.animate-spin-reverse-3d { animation: spin3d 25s linear infinite reverse; }
+
+body {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" style="filter: drop-shadow(0 0 2px cyan);"><path fill="%2322d3ee" d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>'), auto !important;
+}
+
+/* Tıklanabilir Linkler (Mor Parlayan El) */
+a, button, [role="button"], input[type="submit"] {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" style="filter: drop-shadow(0 0 2px purple);"><path fill="%23a855f7" d="M12 2a10 10 0 0 0-9.87 11.53A4 4 0 0 0 3.32 17L4 21l3.9-1.05A10 10 0 0 0 12 22a10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8.01 8.01 0 0 1-8 8z"/><circle fill="%23a855f7" cx="12" cy="12" r="3"/></svg>'), pointer !important;
+}
+/* --- SİBER SCROLLBAR --- */
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 8px; /* Çubuk genişliği */
+}
+
+::-webkit-scrollbar-track {
+  background: #050507; /* Zemin rengi (Sitenin arka planıyla aynı) */
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4c1d95, #0891b2); /* Mor-Mavi Gradient */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6d28d9, #06b6d4); /* Üzerine gelince parlasın */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4c1d95 #050507;
+}
